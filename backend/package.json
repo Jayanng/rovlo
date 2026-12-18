@@ -12,6 +12,9 @@
   },
   "name": "rovlo-backend",
   "license": "MIT",
+  "overrides": {
+    "ws": "^8.23.0"
+  },
   "private": true,
   "scripts": {
     "build": "tsc -p tsconfig.json",

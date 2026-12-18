@@ -9,6 +9,9 @@
   },
   "name": "rovlo-verification",
   "license": "MIT",
+  "overrides": {
+    "ws": "^8.23.0"
+  },
   "private": true,
   "scripts": {
     "verify": "node verify.mjs"
