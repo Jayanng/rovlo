@@ -1,0 +1,634 @@
+/* Responsive layout layer. Layout breakpoints for the app are
+   640 (small phones), 760 (tablet cards) and 1024 (desktop shell,
+   sidebar, landing links, centred dialogs). Narrower component
+   rules at 380, 420 and 480 only adjust type and padding inside a
+   card, and the hero chips hide under 1120 so they never crowd the
+   stage. Loaded last, after styles.css. */
+
+/* ---------- buttons: full width only where the action owns the row ---------- */
+button { width: auto; }
+form button { width: 100%; }
+form button.quiet, form button.linkbtn, form button.btn-inline,
+form .filter-chip, form .filters button, form .seg button,
+form .chips button, form .keypad button, form .xbtn, form .backbtn,
+form .iconbtn, form .avatar, form .cs-seg button { width: auto; }
+.sheet .actions button, .sheet-actions button, .popup-sheet button,
+.popup-card button, .hm-sheet .hm-actions .hm-btn, .s1-sheet .s1-actions .s1-btn,
+.card > button, .state-box button, .empty button, .errorbox button,
+.auth-card button[type="submit"], .wallet-auth-btn, .pinned-action,
+.trial-wide, .trial-ghost, .hm-btn.hm-full, .s1-btn.s1-full { width: 100%; }
+button.quiet, button.linkbtn, button.secondary, .btn-inline { width: auto; }
+.row > button { flex: 1 1 0; }
+.row > button.btn-inline, .row > button.quiet, .row > button.secondary { flex: none; }
+
+/* ---------- touch targets, every one at least 44px ---------- */
+.btn.small, .hm .hm-btn.hm-small, .s1 .s1-btn.s1-small, .recv1 .recv-btn.small,
+.filters button, .filter-chip, .s1 .s1-chips button { min-height: 44px; }
+body .xbtn, .hm .hm-xbtn, .s1 .s1-xbtn, .sheet-x {
+  width: 44px; height: 44px; min-height: 44px; min-width: 44px;
+  border-radius: 50%; flex: none; padding: 0;
+}
+.recv1 .recv-seg button, .seg button, .cs-seg button { min-height: 44px; }
+.chips .chip, button.chip { min-height: 44px; padding: 10px 16px; }
+.s1 .s1-toggle { height: 44px; min-height: 44px; width: 62px; }
+.s1 .s1-toggle::after { top: 10px; left: 6px; }
+.s1 .s1-toggle[aria-checked="true"]::after { left: 32px; }
+.s1 .s1-setrow { min-height: 44px; }
+.foot-link { min-height: 44px; padding: 11px 0; }
+body .linkbtn, body .auth-card .linkbtn, .linkbtn, .navlink, .logo { min-height: 44px; }
+.wallet-disconnect {
+  width: 44px; min-width: 44px; min-height: 44px; height: 44px;
+  display: inline-grid; place-items: center; padding: 0; margin: -8px -10px -8px 0;
+  background: none; border: 0; border-radius: 50%; color: inherit;
+  font-size: 18px; cursor: pointer; flex: none;
+}
+.wallet-pill { min-height: 44px; }
+.iconbtn { width: 46px; height: 46px; min-height: 46px; }
+.faq summary { min-height: 44px; }
+.keypad button { min-height: 60px; }
+#splitRange { height: 44px; }
+.sidebar .side-more a { min-height: 44px; }
+
+/* ---------- inputs: 16px text so phones do not auto-zoom ---------- */
+input, select, textarea,
+.field input, .field select, .field textarea,
+.hm .hm-field input, .hm .hm-field select,
+.hm .hm-manage .field input, .hm .hm-manage .field select,
+.s1 .s1-field input, .trial-card input, .notify-row input { font-size: 16px; }
+
+/* ---------- progress banner fits its margins ---------- */
+body .popup-banner { width: auto; max-width: calc(100vw - 32px); }
+@media (min-width: 760px) {
+  body .popup-banner { left: auto; right: 26px; max-width: 480px; }
+}
+
+/* ---------- top bar never wraps to a second row ---------- */
+body .app-main .app-top { flex-wrap: nowrap; }
+body .app-top-left { min-width: 0; flex: 1 1 auto; }
+body .app-top-left > div { min-width: 0; }
+body .app-top h1, body .app-top .hello {
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+body .top-actions { flex-wrap: nowrap; flex: none; margin-left: auto; }
+body .top-actions .wallet-pill {
+  width: auto; max-width: 190px; white-space: nowrap; overflow: hidden;
+}
+@media (max-width: 640px) {
+  body .top-actions .wallet-pill { max-width: 138px; padding: 8px 11px; font-size: 12.5px; }
+  body .app-top .backbtn { padding: 10px 12px 10px 9px; }
+  body .app-top { gap: 8px; }
+  body .top-actions { gap: 8px; }
+}
+
+/* ---------- bottom navigation: five primary items plus More ---------- */
+.bottomnav a, .bottomnav .bn-more {
+  flex: 1 1 0; min-width: 0; min-height: 52px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 3px; padding: 9px 2px; border-radius: 999px; position: relative;
+  color: #a9a9b5; font-size: 11px; font-weight: 700; line-height: 1.15;
+  text-decoration: none; background: none; border: 0; cursor: pointer;
+  font-family: inherit; white-space: nowrap;
+}
+.bottomnav a span, .bottomnav .bn-more span { white-space: nowrap; }
+.bottomnav a.active, .bottomnav .bn-more.active { background: var(--lime); color: var(--ink); }
+.resp-more-rows { display: grid; gap: 4px; }
+.resp-more-row {
+  display: flex; align-items: center; gap: 13px; min-height: 56px;
+  padding: 12px 16px; border-radius: 16px; background: #fff;
+  color: var(--ink); font-weight: 700; font-size: 15.5px; text-decoration: none;
+}
+.resp-more-row.active { background: var(--lime); }
+.resp-more-row span:first-of-type { flex: 1; }
+.resp-more-badge {
+  min-width: 22px; height: 22px; padding: 0 7px; border-radius: 999px;
+  background: var(--purple); color: #fff; font-size: 11px; font-weight: 800;
+  display: grid; place-items: center;
+}
+
+/* ---------- sidebar scrolls inside short windows ---------- */
+@media (min-width: 1024px) {
+  body .sidebar, .sidebar { overflow-y: auto; overscroll-behavior: contain; }
+  .sidebar .side-foot, body .side-wallet { flex: none; }
+}
+
+/* ---------- landing: compact menu below desktop, links from 1024 ---------- */
+.nav-menu-btn { display: inline-flex; align-items: center; }
+.nav-menu-panel {
+  display: grid; gap: 2px; padding: 8px 20px 16px;
+  border-top: 1px solid var(--line); background: rgba(232, 232, 235, 0.97);
+}
+.nav-menu-link {
+  width: 100%; min-height: 48px; text-align: left; background: #fff;
+  border: 0; border-radius: 14px; padding: 12px 16px;
+  font: inherit; font-weight: 700; font-size: 15.5px; color: var(--ink); cursor: pointer;
+}
+@media (min-width: 1024px) {
+  .nav-menu-btn, .nav-menu-panel { display: none; }
+}
+@media (max-width: 640px) {
+  .navcta { gap: 4px; }
+  .navcta .linkbtn { padding: 10px 4px; }
+  .navcta .btn.small { padding: 9px 14px; }
+}
+/* Hero stage and slider stay inside their card at every width. */
+.hero-art { max-width: 560px; width: 100%; margin-left: auto; margin-right: auto; }
+@media (min-width: 1024px) { .hero-art { max-width: none; } }
+.split-stage { max-width: 100%; }
+.split-slider { max-width: 100%; }
+.split-readout .v { overflow-wrap: anywhere; }
+
+/* ---------- auth: split edge to edge, one gutter on mobile ---------- */
+main.auth-shell { padding: 0; margin: 0; max-width: none; }
+.auth-main { padding: 20px; min-width: 0; }
+.auth-card { max-width: 440px; }
+@media (max-width: 759px) {
+  .auth-main { padding: 16px; }
+  .auth-card { padding: 28px 22px; }
+}
+@media (min-width: 760px) {
+  .auth-shell { grid-template-columns: 1fr 1fr; min-height: 100dvh; }
+  .auth-main { padding: 28px 36px; }
+}
+
+/* ---------- trial: wide split on desktop, true mobile below ---------- */
+@media (min-width: 760px) and (max-width: 1023px) {
+  .trial-page { max-width: 720px; padding: 34px 32px 56px; }
+}
+@media (min-width: 1024px) {
+  .trial-page {
+    max-width: 1120px; padding: 40px 44px 72px;
+    display: grid; grid-template-columns: 1fr 1fr;
+    column-gap: 44px; align-content: start; grid-auto-flow: dense;
+  }
+  .trial-page > .trial-back { grid-column: 1 / -1; justify-self: start; }
+  .trial-page > h1, .trial-page > .trial-sub,
+  .trial-page > .trial-card:has(> .trial-step) { grid-column: 1; }
+  .trial-page > .trial-card:has(> .trial-step) { align-self: start; }
+  .trial-page > .trial-card:not(:has(> .trial-step)),
+  .trial-page > .trial-btn, .trial-page > .trial-ghost,
+  .trial-page > .trial-note, .trial-page > .trial-err,
+  .trial-page > .trial-warn, .trial-page > .trial-flow { grid-column: 2; }
+  .trial-page > h1 { font-size: 44px; margin-top: 34px; }
+  .trial-page .trial-card { margin: 12px 0; }
+}
+
+/* ---------- proof: two columns on desktop, copy sized to its words ---------- */
+.resp-proof .linkbtn { width: auto; min-height: 44px; padding: 10px 8px; }
+@media (min-width: 1024px) {
+  main.resp-proof {
+    max-width: 1060px !important; padding: 44px 44px 72px !important;
+    display: grid; grid-template-columns: 1fr 1.15fr;
+    column-gap: 48px; align-content: start; grid-auto-flow: dense;
+  }
+  .resp-proof > .backlink, .resp-proof > h1, .resp-proof > p { grid-column: 1; }
+  .resp-proof > div { grid-column: 2; grid-row: 1 / span 4; margin-top: 0 !important; }
+}
+
+/* ---------- shared two-column helpers ---------- */
+.resp-two, .resp-conn-grid { display: grid; gap: 16px; align-items: start; }
+.resp-two > *, .resp-conn-grid > * { min-width: 0; }
+.resp-conn-col { min-width: 0; overflow-wrap: anywhere; }
+.resp-conn-col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.resp-conn-col li {
+  background: #fff; border-radius: 18px; padding: 18px;
+  box-shadow: 0 6px 20px rgba(16, 16, 20, 0.08);
+  line-height: 1.6; overflow-wrap: anywhere; min-width: 0;
+}
+.resp-conn-col li button { width: auto; min-height: 44px; margin-top: 10px; display: flex; }
+.resp-conn-col form button[type="submit"] { width: auto; min-width: 200px; }
+@media (max-width: 640px) {
+  .resp-conn-col form button[type="submit"] { width: 100%; }
+}
+
+/* Key-value rows never squeeze the value off the card. */
+.kvrow b, .kvrow span, .hm .hm-kv b, .hm .hm-kv span,
+.s1 .s1-kv b, .recv1 .recv-kv b { min-width: 0; overflow-wrap: anywhere; }
+
+/* ---------- tablet band: true tablet, not a stretched phone ---------- */
+@media (min-width: 641px) and (max-width: 1023px) {
+  .bottomnav {
+    left: 50%; right: auto; transform: translateX(-50%);
+    width: min(640px, calc(100vw - 32px));
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  }
+  .app-main main { max-width: 880px; padding: 28px 32px 124px; }
+}
+@media (min-width: 760px) and (max-width: 1023px) {
+  .hm .hm-grid.hm-cols2, .s1 .s1-grid.s1-cols2, .grid2,
+  body .tills-grid, .resp-two, .resp-conn-grid { grid-template-columns: 1fr 1fr; }
+  .hm .hm-quick { grid-template-columns: repeat(4, 1fr); }
+  .s1 .s1-list { grid-template-columns: 1fr 1fr; }
+  .hm .hm-list { grid-template-columns: 1fr 1fr; }
+  .hm .hm-manage { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+  .hm .hm-manage > h2, .hm .hm-manage > h3, .hm .hm-manage > p { grid-column: 1 / -1; }
+  .hm .hm-manage .hm-card { margin-bottom: 0; }
+  .recv1 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+  .recv1 > .vhead, .recv1 > .recv-seg, .recv1 > .recv-sec,
+  .recv1 > article.card[aria-label="Receiving wallet status"] { grid-column: 1 / -1; }
+  .recv1 > .card, .recv1 > article.card { margin-bottom: 0; }
+  .resp-checkout-wrap { max-width: 640px !important; }
+}
+
+/* ---------- desktop pages ---------- */
+@media (min-width: 1024px) {
+  /* Shop home: roomy quick actions, lists in two columns. */
+  .hm .hm-quick { grid-template-columns: repeat(2, 1fr); }
+  main[data-path="/retailer"] .hm .hm-list { grid-template-columns: 1fr 1fr; }
+  main[data-path="/retailer"] .hm .hm-notice .hm-list { grid-template-columns: 1fr; }
+
+  /* Supplier home: owed beside latest shares, own book in columns. */
+  .resp-two { grid-template-columns: 1.2fr 0.8fr; }
+  .resp-two .hm-kv-wrap { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; }
+
+  /* Partners: manage panel in two columns, names keep their room. */
+  .hm .hm-manage { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+  .hm .hm-manage > h2, .hm .hm-manage > h3, .hm .hm-manage > p { grid-column: 1 / -1; }
+  .hm .hm-manage .hm-card { margin-bottom: 0; }
+  .hm .hm-rel-head .hm-grow { min-width: 140px; }
+
+  /* Tills: grid fills the row, one till does not waste half of it. */
+  body .tills-grid { grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); }
+
+  /* Sales: two-column list, aligned rows. */
+  .s1 .s1-list { grid-template-columns: 1fr 1fr; }
+
+  /* New sale: amount and keypad left, till and pay details right. */
+  main[data-path="/retailer/sale"] form {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start;
+  }
+  main[data-path="/retailer/sale"] form > .card:first-child {
+    grid-column: 1; grid-row: 1 / span 6; margin: 0;
+  }
+  main[data-path="/retailer/sale"] form > *:not(:first-child) { grid-column: 2; }
+  main[data-path="/retailer/sale"] form .card { margin: 0; }
+  main[data-path="/retailer/sale"] form .field { margin: 0; }
+  main[data-path="/retailer/sale"] .keypad { max-width: 380px; }
+  main[data-path="/retailer/sale"] .cs-pay-grid { grid-template-columns: 1fr 1fr; }
+
+  /* Checkout: wide sale screen, facts left, payment code right. */
+  .resp-checkout-wrap {
+    max-width: none !important;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 18px;
+    align-items: start; grid-auto-flow: dense;
+  }
+  .resp-checkout-wrap > .vhead { grid-column: 1 / -1; }
+  .resp-checkout-wrap > article.card { grid-column: 2; grid-row: 2 / span 5; margin: 0; }
+  .resp-checkout-wrap > form, .resp-checkout-wrap > .card,
+  .resp-checkout-wrap > p { grid-column: 1; }
+  .resp-checkout-wrap .card { margin: 0; }
+
+  /* Receiving: locked card centred, unlocked in two columns. */
+  .recv1 > .card:only-child { margin-left: auto; margin-right: auto; width: 100%; }
+  .recv1 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+  .recv1 > .vhead, .recv1 > .recv-seg, .recv1 > .recv-sec,
+  .recv1 > article.card[aria-label="Receiving wallet status"] { grid-column: 1 / -1; }
+  .recv1 > .card, .recv1 > article.card { margin-bottom: 0; }
+  .recv1 .recv-position { max-width: none; }
+  .recv1 .recv-list { grid-template-columns: 1fr; }
+
+  /* What you owe: due list beside the detail and summary. */
+  main[data-path="/retailer/obligations"] section {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start;
+  }
+  main[data-path="/retailer/obligations"] section > .vhead,
+  main[data-path="/retailer/obligations"] section > .filters { grid-column: 1 / -1; }
+  main[data-path="/retailer/obligations"] .rows { display: grid; gap: 12px; }
+  main[data-path="/retailer/obligations"] .rows > li {
+    background: #fff; border-radius: 20px; border-bottom: 0;
+    box-shadow: 0 6px 20px rgba(16, 16, 20, 0.08); overflow: hidden;
+  }
+  main[data-path="/retailer/obligations"] .card { margin: 0; }
+
+  /* Pay a big amount and Held payment: explanation left, facts right. */
+  .hm.ls { grid-template-columns: 0.85fr 1.15fr; align-items: start; }
+  .hm.ls > .ls-hero { grid-column: 1; position: sticky; top: 24px; }
+  .hm.ls > *:not(.ls-hero) { grid-column: 2; min-width: 0; }
+  .hm.ls .hm-kv-wrap { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; }
+
+  /* Connections: keys left, webhooks right. */
+  .resp-conn-grid { grid-template-columns: 1fr 1fr; gap: 28px; }
+}
+
+/* ---------- mobile page fixes ---------- */
+@media (max-width: 640px) {
+  /* Partner and sale names keep room; the tag drops below if needed. */
+  .hm .hm-rel-head { flex-wrap: wrap; }
+  .hm .hm-rel-head .hm-grow { flex: 1 1 140px; min-width: 140px; }
+  .hm .hm-row-card { flex-wrap: wrap; }
+  .hm .hm-row-card .hm-grow { flex: 1 1 140px; min-width: 140px; }
+  /* Till card: code and QR fit the card, name not squeezed. */
+  body .till-card-top { flex-wrap: nowrap; }
+  body .till-card-main { min-width: 0; flex: 1 1 auto; }
+  body .till-qr-box { padding: 10px; }
+  body .till-qr-box img { width: 88px; height: 88px; }
+  /* Receiving address row stacks instead of squeezing. */
+  .recv1 .recv-kv { flex-wrap: wrap; }
+  .recv1 .recv-kv > b { flex: 1 1 100%; text-align: left; }
+  /* Fund sheet actions stack like the other sheets. */
+  .sheet-actions { flex-direction: column; }
+  .sheet-actions button { width: 100%; }
+  /* Toast fits the phone. */
+  body #toasts { left: 16px; right: 16px; }
+  body #toasts .toast { max-width: 100%; }
+  .toast-wrap { left: 16px; right: 16px; transform: none; }
+  .toast { max-width: 100%; text-align: center; }
+  /* Sheets are bottom sheets on mobile. */
+  body .overlay, .hm .hm-overlay, .s1 .s1-overlay, .sheet-backdrop { align-items: flex-end; }
+}
+
+/* Sheets centre on tablet and desktop. */
+@media (min-width: 760px) {
+  body .overlay, .hm .hm-overlay, .s1 .s1-overlay, .sheet-backdrop {
+    align-items: center; padding: 24px;
+  }
+  .sheet, body .overlay .sheet, .hm .hm-sheet, .s1 .s1-sheet { border-radius: 28px; }
+  .popup-overlay { align-items: center; padding: 24px; }
+  .popup-sheet { border-radius: 28px; }
+}
+
+/* Locked Receiving is one centred card, not half a grid. */
+@media (min-width: 760px) {
+  .recv1:has(> .card:only-child) { grid-template-columns: 1fr; }
+  .recv1 > .card:only-child { margin-left: auto; margin-right: auto; width: 100%; }
+}
+/* Trial stages whose heading sits in a card keep that card left. */
+@media (min-width: 1024px) {
+  .trial-page > .trial-card:has(h1) { grid-column: 1; align-self: start; }
+}
+/* The partner picker spans the page above a two-column layout. */
+@media (min-width: 1024px) {
+  main[data-path="/retailer/obligations"] section > .resp-picker { grid-column: 1 / -1; }
+}
+.btn.full { width: 100%; }
+.popup-card .linkbtn, .popup-sheet .linkbtn, .card > button.quiet,
+.card > button.linkbtn, .card > button.secondary { width: auto; }
+.resp-proof > .backlink { justify-self: start; }
+.nav-menu-link { display: flex; align-items: center; justify-content: flex-start; }
+
+/* ---------- horizontal bands, merged across the width ---------- */
+/* Mobile: one column in today's order. The band wrappers dissolve
+   and each card takes its original place. */
+.bal-settings { display: flex; flex-direction: column; gap: 16px; }
+.bal-col { display: contents; }
+.bal-label { display: none; }
+.bal-profile { order: 1; } .bal-push { order: 2; }
+.bal-push > .s1-card { margin: 0; }
+.bal-settings .s1-card { margin: 0; }
+.hz-divider { display: none; }
+
+/* Hand-off divider: purple dotted path fading at both ends, the ink
+   r leg dropping to it, one lime dot ringed in purple resting where
+   the leg releases it. Between bands only, no other decoration. */
+@media (min-width: 760px) {
+  .hz-divider {
+    display: block; position: relative; height: 44px; width: 100%;
+    background-image: radial-gradient(circle, #7c3aed 2.5px, transparent 3px);
+    background-size: 17px 6px; background-repeat: repeat-x;
+    background-position: center 31px;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  }
+  .hz-divider svg {
+    position: absolute; left: 50%; top: 0; transform: translateX(-50%); width: 64px; height: 44px; overflow: visible;
+  }
+  .hz-divider-leg {
+    fill: none; stroke: #101014; stroke-width: 3; stroke-linecap: round;
+  }
+  .hz-divider-dot {
+    position: absolute; left: 50%; top: 34px; width: 17px; height: 17px;
+    transform: translate(-50%, -50%); border-radius: 50%;
+    background: #c6f24e; box-shadow: 0 0 0 3px #efe9fd, 0 0 0 5px #7c3aed;
+  }
+}
+
+/* Tablet and desktop: Settings is two full-width horizontal bands.
+   Profile rows spread across the first band and push fills the
+   second. No vertical column stacks and no duplicate doors. */
+@media (min-width: 760px) {
+  .hz-settings { display: flex; flex-direction: column; gap: 4px; }
+  .hz-band {
+    display: grid; gap: 0; background: #fff; border-radius: 20px;
+    box-shadow: var(--s1-shadow-s, 0 1px 3px rgba(16,16,20,.06));
+    padding: 20px 24px 8px; min-width: 0;
+  }
+  .hz-band .bal-label {
+    display: block; grid-column: 1 / -1; font-size: 12px; font-weight: 800;
+    letter-spacing: 0.08em; text-transform: uppercase; color: #6b6b76;
+    padding: 0 0 14px;
+  }
+  .hz-band .s1-card, .hz-band .bal-push > .s1-card {
+    background: transparent; box-shadow: none; border-radius: 0;
+    padding: 4px 0 18px; margin: 0; width: auto; min-width: 0;
+  }
+  .hz-band-1, .hz-band-2 { grid-template-columns: 1fr; }
+  .hz-band-1 .bal-profile > div {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 36px;
+  }
+  .hz-band-2 .bal-push { min-width: 0; }
+  .hz-band-2 .bal-push .s1-setrow { padding-top: 10px; padding-bottom: 10px; }
+}
+/* Desktop: profile rows run three across and push alert rows two
+   across inside their full-width bands. */
+@media (min-width: 1024px) {
+  .hz-band-1 .bal-profile > div {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .hz-band-2 .bal-push .s1-card {
+    display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px;
+  }
+  .hz-band-2 .bal-push .s1-push-head,
+  .hz-band-2 .bal-push .s1-push-banner,
+  .hz-band-2 .bal-push .s1-note,
+  .hz-band-2 .bal-push .s1-push-actions,
+  .hz-band-2 .bal-push .s1-push-status { grid-column: 1 / -1; }
+}
+
+/* Audit, Partners, supplier pages, Receiving: horizontal bands.
+   One full-width row set after another, divider between check
+   groups, no vertical stacks and no scattered gaps. */
+@media (min-width: 760px) {
+  .s1 .s1-grid.s1-cols2.bal-audit {
+    display: flex; flex-direction: column; gap: 4px;
+  }
+  .bal-audit > .s1-card { width: auto; margin: 0; }
+  .bal-audit .bal-audit-check { position: static; }
+  .hm .hm-grid.hm-cols2, .hm .hm-manage {
+    display: flex; flex-direction: column; gap: 16px; columns: auto;
+  }
+  .hm .hm-grid.hm-cols2 > *, .hm .hm-manage > * {
+    margin-bottom: 0; width: auto; min-width: 0;
+  }
+  .recv1 {
+    display: flex; flex-direction: column; gap: 16px; columns: auto;
+  }
+  .recv1 > .card, .recv1 > article.card { margin-bottom: 0; width: auto; }
+  .recv1:has(> .card:only-child) { align-items: center; }
+  .recv1 > .card:only-child { width: min(640px, 100%); }
+}
+
+/* ---------- compact popups: normal height, no page shift ---------- */
+/* Reserve the page scrollbar space before a sheet locks body
+   scrolling, so the sidebar and page behind do not jump sideways. */
+html { scrollbar-gutter: stable; }
+
+/* Every shared sheet uses the same compact frame. Content keeps
+   its words and actions; only spacing and height are reduced. */
+body .overlay .sheet,
+.hm .hm-sheet,
+.s1 .s1-sheet,
+.sheet-backdrop .sheet,
+.popup-sheet,
+.popup-card,
+.cpay-sheet {
+  max-height: calc(100dvh - 24px);
+  padding: 12px 20px calc(18px + env(safe-area-inset-bottom, 0px));
+}
+body .overlay .grab,
+.hm .hm-sheet .hm-grab,
+.s1 .s1-sheet .s1-grab { margin: 2px auto 10px; }
+body .sheet-head,
+.hm .hm-sheet-head,
+.s1 .s1-sheet-head { margin-bottom: 10px; }
+body .overlay .sheet h2,
+.hm .hm-sheet h2,
+.s1 .s1-sheet h2 { font-size: 22px; line-height: 1.2; }
+body .overlay .sheet .sub,
+.hm .hm-sheet .hm-sub,
+.s1 .s1-sheet .s1-sub {
+  margin-top: 5px; font-size: 14px; line-height: 1.4;
+}
+body .overlay .sheet .actions,
+.hm .hm-sheet .hm-actions,
+.s1 .s1-sheet .s1-actions { margin-top: 14px; }
+body .overlay .steps li { padding: 8px 0; }
+
+/* Success and receipt popups fit as one regular popup instead
+   of a near full-height sheet. */
+body .overlay .sheet .center { padding-top: 0 !important; }
+body .success-art,
+.hm .hm-success-art {
+  width: 48px; height: 48px; margin: 0 auto 8px;
+}
+body .success-art svg,
+.hm .hm-success-art svg { width: 28px; height: 28px; }
+body .overlay .sheet .card {
+  margin-top: 10px !important; margin-bottom: 0; padding: 6px 18px;
+}
+body .overlay .sheet .receipt-rows { margin: 0; }
+body .overlay .sheet .receipt-row {
+  padding: 6px 0; font-size: 14.5px; line-height: 1.35;
+}
+body .overlay .sheet .fk-reason { margin: 8px 0; }
+body .overlay .sheet > p { margin: 8px 0 0; line-height: 1.35; font-size: 13.5px; }
+body .overlay .sheet > p .linkbtn { min-height: 0; padding: 2px 0; }
+
+/* Receipt detail and terms sheets get the same tighter rhythm. */
+.s1 .s1-receipt { padding: 18px; margin: 4px 0; }
+.s1 .s1-receipt-amt { font-size: 34px; }
+.s1 .s1-splitbar { margin: 12px 0 8px; }
+.s1 .s1-sheet h3.s1-what { margin: 16px 0 10px; }
+.s1 .s1-timeline li { padding-bottom: 12px; }
+.hm .hm-terms-card { padding: 16px 18px; }
+.hm .hm-field,
+.s1 .s1-field { margin-bottom: 12px; }
+.cpay-sheet p { line-height: 1.45; margin-bottom: 10px; }
+.cpay-wallet-opt { padding: 12px 14px; margin-bottom: 8px; }
+.cpay-help-q { padding: 12px 0; }
+
+@media (min-width: 760px) {
+  body .overlay,
+  .hm .hm-overlay,
+  .s1 .s1-overlay,
+  .sheet-backdrop,
+  .popup-overlay,
+  .cpay-overlay { padding: 16px; }
+  body .overlay .sheet,
+  .hm .hm-sheet,
+  .s1 .s1-sheet,
+  .sheet-backdrop .sheet,
+  .popup-sheet,
+  .popup-card,
+  .cpay-sheet {
+    max-width: 520px;
+    max-height: calc(100dvh - 32px);
+    padding: 18px 24px;
+  }
+}
+
+/* ---------- steady sidebar, short-window popups ---------- */
+/* A sticky sidebar slides up and leaves a white gap when a sheet
+   locks body scrolling on a scrolled page. Fixed keeps the sidebar
+   in the exact same place, full height, popup open or closed. */
+@media (min-width: 1024px) {
+  body .app > .sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 264px;
+    height: 100dvh;
+    z-index: 30;
+    scrollbar-width: none;
+  }
+  body .app > .sidebar::-webkit-scrollbar { display: none; }
+  body .app > .app-main { grid-column: 2; min-width: 0; }
+}
+
+/* Short desktop and phone windows: the full receipt, reason box,
+   payment reference, and Done button fit as one regular popup
+   with no internal scrolling. Spacing only, words unchanged. */
+@media (max-height: 760px) {
+  body .overlay, .hm .hm-overlay, .s1 .s1-overlay,
+  .sheet-backdrop, .popup-overlay, .cpay-overlay { padding: 12px; }
+  body .overlay .sheet, .hm .hm-sheet, .s1 .s1-sheet,
+  .sheet-backdrop .sheet, .popup-sheet, .popup-card, .cpay-sheet {
+    max-height: calc(100dvh - 24px);
+    padding: 12px 20px;
+  }
+  body .overlay .grab, .hm .hm-sheet .hm-grab,
+  .s1 .s1-sheet .s1-grab { margin: 0 auto 6px; }
+  body .sheet-head, .hm .hm-sheet-head, .s1 .s1-sheet-head {
+    margin-bottom: 4px;
+  }
+  body .sheet-head .backbtn.icon-only,
+  body .sheet-head .xbtn { width: 36px; height: 36px; min-height: 36px; }
+  body .success-art, .hm .hm-success-art {
+    width: 36px; height: 36px; margin: 0 auto 5px;
+  }
+  body .success-art svg, .hm .hm-success-art svg {
+    width: 21px; height: 21px;
+  }
+  body .overlay .sheet h2, .hm .hm-sheet h2, .s1 .s1-sheet h2 {
+    font-size: 20px; line-height: 1.15;
+  }
+  body .overlay .sheet .sub, .hm .hm-sheet .hm-sub,
+  .s1 .s1-sheet .s1-sub {
+    margin-top: 3px; font-size: 13px; line-height: 1.35;
+  }
+  body .overlay .sheet .card {
+    margin-top: 8px !important; padding: 4px 16px;
+  }
+  body .overlay .sheet .receipt-row {
+    padding: 3.5px 0; font-size: 14px; line-height: 1.3;
+  }
+  body .overlay .sheet .fk-reason {
+    margin: 6px 0 4px; padding: 7px 10px;
+    font-size: 13px; line-height: 1.35;
+  }
+  body .overlay .sheet > p {
+    margin: 6px 0 0; font-size: 12px; line-height: 1.35;
+  }
+  body .overlay .sheet > p code { font-size: 11px; }
+  body .overlay .sheet .actions,
+  .hm .hm-sheet .hm-actions, .s1 .s1-sheet .s1-actions {
+    margin-top: 10px;
+  }
+  body .overlay .sheet .actions .btn {
+    min-height: 44px; padding: 10px 20px;
+  }
+  .s1 .s1-receipt { padding: 12px 16px; }
+  .s1 .s1-receipt-amt { font-size: 28px; }
+  .hm .hm-terms-card { padding: 12px 16px; }
+  .hm .hm-field, .s1 .s1-field { margin-bottom: 8px; }
+  .cpay-wallet-opt { padding: 10px 12px; margin-bottom: 6px; }
+}

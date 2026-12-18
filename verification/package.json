@@ -1,0 +1,17 @@
+{
+  "dependencies": {
+    "@ckb-ccc/core": "^1.0.0",
+    "fiber-lsp-sdk": "0.1.1"
+  },
+  "description": "End-to-end verification of the Rovlo product loop on the Fiber testnet mesh.",
+  "engines": {
+    "node": ">=24"
+  },
+  "name": "rovlo-verification",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "verify": "node verify.mjs"
+  },
+  "type": "module"
+}

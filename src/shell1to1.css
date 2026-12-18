@@ -1,0 +1,171 @@
+/* Shell, auth and overlay layer matched to the creative approved design.
+   Imported from App.tsx. Selectors carry extra weight because
+   styles.css loads after this file in the bundle. */
+
+/* ---------- app shell top ---------- */
+body .app-main .app-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 22px;flex-wrap:wrap}
+body .app-top .hello{font-size:14px;color:var(--muted);font-weight:600}
+body .app-top h1{font-size:28px;font-weight:900;line-height:1.08;margin:0}
+body .top-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-left:auto}
+body .avatar{width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--lime);border:0;font-weight:900;font-size:16px;display:grid;place-items:center;position:relative;cursor:pointer;flex:none}
+body .avatar:focus-visible,body .menu button:focus-visible,body .xbtn:focus-visible{outline:2px solid var(--purple2);outline-offset:2px}
+/* The shell carries the page headline, so a screen headline block
+   repeating it stays hidden. Its actions and copy remain. */
+body .app-main main .vhead>div:first-child>.lbl,
+body .app-main main .vhead>div:first-child>h1{display:none}
+body .app-main main .vhead{margin-top:0}
+
+/* ---------- sidebar: approved design pages first, real extras fitted below ---------- */
+body .sidebar .side-nav{display:grid;gap:5px;margin-top:38px}
+body .sidebar .side-more{display:grid;gap:2px;margin-top:22px}
+body .sidebar .side-more-label{font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#8e8e9a;padding:0 16px 6px}
+body .sidebar .side-more a{display:flex;gap:13px;align-items:center;color:#8e8e9a;text-decoration:none;padding:9px 16px;border-radius:12px;font-weight:600;font-size:14px;min-height:42px}
+body .sidebar .side-more a:hover{color:#fff;background:#1e1e26}
+body .sidebar .side-more a.active{background:var(--lime);color:var(--ink)}
+body .side-wallet{margin-top:auto;background:#1c1c22;border-radius:18px;padding:18px;font-size:13px;line-height:1.55;color:#b9b9c4;margin-bottom:12px}
+body .side-wallet b{color:#fff}
+body .side-wallet .wallet-pill{width:100%;justify-content:center;margin-top:12px}
+body .sidebar .side-foot{margin-top:0}
+body .bottomnav a svg{display:block}
+body .bottomnav .nav-badge{position:absolute;top:2px;right:calc(50% - 22px);min-width:18px;height:18px;border-radius:999px;background:var(--purple);color:#fff;font-size:10px;font-weight:800;display:grid;place-items:center;padding:0 5px}
+
+/* ---------- menu (approved design .menu) ---------- */
+body .menu{position:fixed;z-index:90;background:#fff;border:0;border-radius:18px;box-shadow:var(--shadow);padding:8px;min-width:220px;max-width:min(300px,calc(100vw - 20px));max-height:calc(100dvh - 28px);overflow:auto}
+body .menu button{display:flex;width:100%;gap:10px;align-items:center;background:none;border:0;text-align:left;padding:12px 14px;border-radius:12px;font-weight:700;font-size:14.5px;min-height:44px;color:var(--ink);cursor:pointer}
+body .menu button:hover{background:var(--canvas)}
+body .menu button.red{color:var(--red)}
+body .menu .menu-sep{border-top:1px solid #efeff2;margin:6px 4px}
+body .menu .menu-label{font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:8px 14px 2px}
+
+/* ---------- toasts (approved design #toasts) ---------- */
+body #toasts{position:fixed;left:16px;right:16px;bottom:calc(96px + env(safe-area-inset-bottom,0px));z-index:120;display:grid;gap:10px;justify-items:center;pointer-events:none}
+body #toasts .toast{background:var(--ink);color:#fff;border-radius:16px;padding:15px 18px;font-weight:700;font-size:14.5px;box-shadow:var(--shadow);display:flex;gap:11px;align-items:center;max-width:480px;width:100%;animation:shell-up .25s ease;line-height:1.45;overflow-wrap:anywhere;transition:opacity .3s}
+body #toasts .toast.leaving{opacity:0}
+body #toasts .toast .tic{flex:none;width:28px;height:28px;border-radius:50%;background:var(--lime);color:var(--ink);display:grid;place-items:center;font-weight:900}
+body #toasts .toast.err .tic{background:var(--red);color:#fff}
+@media(min-width:760px){body #toasts{left:auto;right:26px;bottom:26px;justify-items:end}}
+
+/* ---------- sheet overlay (approved design .overlay/.sheet) ---------- */
+body .overlay{position:fixed;inset:0;background:rgba(16,16,20,.55);z-index:80;display:flex;align-items:flex-end;justify-content:center}
+body .overlay .sheet{background:var(--canvas);color:var(--ink);width:100%;max-width:560px;max-height:92dvh;overflow:auto;border-radius:28px 28px 0 0;padding:14px 22px calc(26px + env(safe-area-inset-bottom,0px));animation:shell-up .25s ease;position:relative}
+@keyframes shell-up{from{transform:translateY(36px);opacity:.4}}
+body .overlay .grab{width:44px;height:5px;border-radius:99px;background:var(--canvas2);margin:4px auto 18px}
+body .overlay .sheet h2{font-size:24px;font-weight:900;margin:0}
+body .overlay .sheet .sub{color:var(--muted);margin-top:8px;line-height:1.55;font-size:15px}
+body .sheet-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:18px}
+body .xbtn{flex:none;width:40px;height:40px;border-radius:50%;border:0;background:#fff;font-size:17px;font-weight:800;display:grid;place-items:center;cursor:pointer;color:var(--ink)}
+body .overlay .sheet .actions{display:grid;gap:10px;margin-top:22px}
+body .overlay .sheet .actions .btn{width:100%}
+body .btn.danger{background:var(--red);color:#fff;border:0}
+body .success-art{width:84px;height:84px;border-radius:50%;background:var(--lime);color:var(--ink);display:grid;place-items:center;margin:6px auto 20px}
+body .center{text-align:center}
+@media(min-width:760px){
+  body .overlay{align-items:center;padding:24px}
+  body .overlay .sheet{border-radius:28px;padding:30px 32px}
+  body .overlay .grab{display:none}
+  body .overlay .sheet .actions{grid-template-columns:1fr 1fr}
+  body .overlay .sheet .actions .full{grid-column:1/-1}
+}
+
+/* Progress stages inside a sheet (approved design audit steps) */
+body .overlay .steps{list-style:none;margin:6px 0 0;padding:0}
+body .overlay .steps li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;font-weight:600;font-size:14.5px;border:0;color:var(--muted)}
+body .overlay .steps li::before{content:"";flex:none;width:22px;height:22px;border-radius:50%;border:3px solid var(--line);box-sizing:border-box;margin-top:1px;background:#fff}
+body .overlay .steps li.done{color:var(--ink)}
+body .overlay .steps li.done::before{background:var(--lime);border-color:var(--lime);box-shadow:inset 0 0 0 4px var(--canvas)}
+body .overlay .steps li.now{color:var(--ink)}
+body .overlay .steps li.now::before{border-color:var(--line);border-top-color:var(--purple);animation:shell-spin .7s linear infinite;background:transparent}
+body .overlay .steps li.failed{color:var(--red)}
+body .overlay .steps li.failed::before{background:var(--red);border-color:var(--red);box-shadow:inset 0 0 0 4px var(--canvas)}
+body .overlay .steps .step-detail{display:block;font-size:13px;color:var(--muted);margin-top:2px;font-weight:500}
+body .overlay .steps .step-detail.failed-text{color:var(--red)}
+@keyframes shell-spin{to{transform:rotate(360deg)}}
+body .popup-banner{position:fixed;left:16px;right:16px;top:calc(12px + env(safe-area-inset-top,0px));z-index:85;background:var(--ink);color:#fff;border:0;border-radius:16px;padding:14px 18px;font-weight:700;font-size:14.5px;box-shadow:var(--shadow);cursor:pointer;text-align:left}
+
+/* ---------- state views (approved design empty / error / skeleton) ---------- */
+body .empty{background:#fff;border-radius:var(--radius);padding:44px 26px;text-align:center;box-shadow:var(--shadow-s)}
+body .empty .art{width:110px;height:110px;margin:0 auto 20px;border-radius:50%;background:radial-gradient(circle,var(--purple2) 2.4px,transparent 2.8px) 0 0/14px 14px;display:grid;place-items:center}
+body .empty .art span{width:58px;height:58px;background:var(--ink);border-radius:50%;display:grid;place-items:center}
+body .empty h3{font-size:20px;font-weight:900;margin:0 0 8px;color:var(--ink)}
+body .empty p{color:var(--muted);line-height:1.55;max-width:380px;margin:0 auto 22px;font-size:15px}
+body .errorbox{background:#fff;border-radius:var(--radius);padding:40px 26px;text-align:center;box-shadow:var(--shadow-s)}
+body .errorbox .art{width:64px;height:64px;border-radius:50%;background:var(--redbg);color:var(--red);display:grid;place-items:center;margin:0 auto 18px;font-size:28px;font-weight:900}
+body .errorbox h3{font-size:20px;font-weight:900;margin:0 0 8px}
+body .errorbox p{color:var(--muted);line-height:1.55;max-width:400px;margin:0 auto 22px}
+body .skel-grid{display:grid;gap:16px}
+@media(min-width:760px){body .skel-grid{grid-template-columns:1fr 1fr}}
+body .skel{background:#fff;border-radius:var(--radius);padding:24px;box-shadow:var(--shadow-s)}
+body .skel i{display:block;height:16px;border-radius:8px;background:linear-gradient(90deg,#ececf0,#f7f7f9,#ececf0);background-size:200% 100%;animation:shell-shim 1.2s infinite;margin-bottom:14px}
+@keyframes shell-shim{to{background-position:-200% 0}}
+body .loading-note{color:var(--muted);font-weight:600}
+
+/* ---------- auth parity ---------- */
+body .err-msg{display:none;background:var(--redbg);color:var(--red);border-radius:12px;padding:12px 14px;font-size:14px;font-weight:600;margin-bottom:16px;line-height:1.45}
+body .err-msg.show{display:block}
+body .auth-card .linkbtn{background:none;border:0;font-weight:700;font-size:14.5px;padding:4px 0;color:var(--violet);cursor:pointer;min-height:40px}
+body .auth-card .wallet-auth{margin-top:0}
+body .auth-card .or-row{display:flex;align-items:center;gap:14px;margin:22px 0 14px;color:var(--muted);font-size:13px;font-weight:700}
+body .auth-card .wallet-auth-btn{width:100%;background:transparent;color:var(--ink);border:1.5px solid var(--ink);border-radius:999px;padding:13px 24px;font-weight:700;font-size:15px;min-height:48px;cursor:pointer}
+body .auth-card .wallet-auth-btn:hover{background:var(--canvas)}
+body .auth-card .wallet-auth .hint{text-align:center;font-size:13px;line-height:1.55;margin-top:12px}
+body .auth-card .code-back{padding-left:0;margin-bottom:2px}
+body .split-legend span b{display:inline}
+
+@media(max-width:640px){
+  body .top-actions .wallet-pill{padding:8px 11px;font-size:12.5px}
+}
+@media(prefers-reduced-motion:reduce){
+  body .overlay .sheet,body #toasts .toast{animation:none}
+  body .skel i,body .overlay .steps li.now::before{animation:none}
+}
+
+/* ---------- tills page (approved design pageTills) ---------- */
+body .linkbtn{background:none;border:0;font-weight:700;font-size:14.5px;padding:4px 0;color:var(--violet);cursor:pointer;min-height:40px}
+body .tills-intro{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+body .tills-intro p{color:var(--muted);max-width:520px;line-height:1.55;margin:0}
+body .tills-grid{display:grid;gap:16px}
+@media(min-width:1024px){body .tills-grid{grid-template-columns:1fr 1fr}}
+body .till-card{margin-bottom:0}
+body .till-card-top{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
+body .till-qr-box{background:#fff;border-radius:24px;padding:14px;text-align:center;border:2px dashed var(--line);flex:none}
+body .till-qr-box img{width:104px;height:104px}
+body .till-card-main{flex:1;min-width:170px}
+body .till-card-head{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+body .till-card-head h3{margin:0}
+body .till-card-head .xbtn{background:var(--canvas)}
+body .till-code{font-family:"JetBrains Mono",monospace;color:var(--violet);font-weight:700;font-size:13px;margin:5px 0 0;overflow-wrap:anywhere}
+body .till-card .kvrow{padding:13px 0}
+body .till-card .kvrow span{color:var(--muted);font-weight:600}
+body .till-card .kvrow b{text-align:right}
+body .till-actions{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+body .till-qr-big{background:#fff;border-radius:24px;padding:24px;text-align:center;border:2px dashed var(--line)}
+body .till-qr-big img{width:min(220px,64vw);height:auto;margin:0 auto}
+
+/* Integration fixes from the combined screenshot pass: the legacy
+   global button width made the top wallet pill full width and
+   pushed the avatar onto its own row, and the Home and
+   Relationships screens repeated the shell headline. */
+body .top-actions{flex-wrap:nowrap}
+body .top-actions .wallet-pill{width:auto;min-height:44px;flex:none}
+body .top-actions .avatar{padding:0;min-height:44px}
+body .app-main main .hm .hm-app-top{display:none}
+
+/* ---------- back arrows (approved design) ---------- */
+body .backbtn{width:auto;flex:none;justify-content:center;display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:10px 16px 10px 12px;font-weight:800;font-size:14.5px;min-height:44px;box-shadow:0 2px 10px rgba(16,16,20,.06);color:var(--ink);cursor:pointer;font-family:inherit}
+body .backbtn:hover{border-color:var(--ink)}
+body .backbtn:active{transform:scale(.97)}
+body .backbtn:disabled{opacity:.45;cursor:default}
+body .backbtn.icon-only{width:44px;height:44px;padding:0;justify-content:center;border-radius:50%}
+body .backbtn:focus-visible{outline:2px solid var(--purple2);outline-offset:2px}
+body .app-top-left{display:flex;align-items:center;gap:14px;min-width:0;flex:1 1 auto}
+body .app-top-left>div{min-width:0}
+body .app-top .hello{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body .sheet-head .sheet-back{margin-top:2px}
+body .backlink{background:#fff;border:1px solid var(--line);border-radius:999px;padding:10px 16px 10px 12px;font-weight:800;box-shadow:0 2px 10px rgba(16,16,20,.06)}
+body .backlink:hover{border-color:var(--ink)}
+
+/* New sale first in the shop menu, due badge on What you owe. */
+body .sidebar .side-new-sale{display:flex;gap:10px;align-items:center;justify-content:center;background:var(--lime);color:var(--ink);text-decoration:none;font-weight:900;font-size:15px;border-radius:14px;padding:13px 16px;margin-top:30px;min-height:48px}
+body .sidebar .side-new-sale + .side-nav{margin-top:18px}
+body .sidebar .side-badge{margin-left:auto;min-width:20px;height:20px;border-radius:999px;background:var(--purple);color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center;padding:0 6px}
+body .sidebar .side-foot{margin-top:auto;padding-top:22px}

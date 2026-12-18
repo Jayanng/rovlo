@@ -1,0 +1,23 @@
+{
+  "name": "rovlo-contract",
+  "license": "MIT",
+  "version": "2.19.0",
+  "private": true,
+  "type": "module",
+  "description": "Shared interface contract for Rovlo: types, status words, endpoint signatures, and contract tests.",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "node --test test/contract.test.mjs"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0"
+  },
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  }
+}

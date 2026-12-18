@@ -1,0 +1,26 @@
+/* Supplier invite and shop join: horizontal bands in the live
+   design language. Desktop keeps wide bands with two-column
+   field rows; mobile stacks to one true column with full-width
+   touch targets and no horizontal overflow. */
+.hm.inv .inv-band{margin-bottom:16px;min-width:0;overflow-wrap:anywhere}
+.hm.inv .inv-code{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  font-size:clamp(20px,4vw,30px);font-weight:600;letter-spacing:.06em;
+  background:#101014;color:#c6f24e;border-radius:16px;padding:18px;
+  text-align:center;overflow-wrap:anywhere;margin-top:16px}
+.hm.inv .inv-link{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  font-size:14px;background:#f3f3f7;border:1px dashed #b9b9c8;border-radius:12px;
+  padding:13px;overflow-wrap:anywhere;text-align:center;margin-top:12px}
+.hm.inv .inv-divider{display:flex;align-items:center;margin:6px 2px 18px}
+.hm.inv .inv-dots{flex:1;border-top:5px dotted #7c3aed;opacity:.75}
+.hm.inv .inv-leg{font-weight:900;font-style:italic;font-size:30px;line-height:.6;
+  transform:translateY(4px);padding:0 2px}
+.hm.inv .inv-dot{width:17px;height:17px;border-radius:50%;background:#c6f24e;
+  border:3px solid #7c3aed;flex:none}
+.hm.inv .inv-row{align-items:center;flex-wrap:wrap}
+.hm.inv .inv-row-actions{display:inline-flex;gap:10px;align-items:center;
+  flex-wrap:wrap;justify-content:flex-end}
+.hm.inv.inv-join{max-width:640px;margin:0 auto;width:100%}
+@media (max-width:640px){
+  .hm.inv .inv-row-actions{justify-content:flex-start}
+  .hm.inv .hm-card-actions .hm-btn{flex:1 1 auto;min-height:48px}
+}

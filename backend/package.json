@@ -1,0 +1,31 @@
+{
+  "description": "Rovlo backend: supplier credit records and Fiber settlement for small retailers.",
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/web-push": "^3.6.4",
+    "fiber-lsp-sdk": "0.1.1",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "name": "rovlo-backend",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsx src/index.ts",
+    "start": "node dist/index.js",
+    "test": "npm run build && node --test test/cors.test.mjs && node test/health.test.mjs && node --test test/ledger.test.mjs && node --test test/settlement.test.mjs && node --test test/api.test.mjs && node --test test/lsp.test.mjs && node --test test/app-held.test.mjs && node --test test/otp.test.mjs && node --test test/wallet.test.mjs && node --test test/waitlist.test.mjs && node --test test/fiber-router.test.mjs && node --test test/receipt-route.test.mjs && node --test test/liquidity.test.mjs && node --test test/push.test.mjs && node --test test/large-settlement.test.mjs && node --test test/keysend.test.mjs && node --test test/hold.test.mjs && node --test test/proof.test.mjs && node --test test/security.test.mjs && node --test test/trial.test.mjs && node --test test/customer-pay-link.test.mjs && node --test test/invite.test.mjs && node --test test/funds-keep.test.mjs",
+    "test:ledger": "node --test test/ledger.test.mjs"
+  },
+  "type": "module",
+  "version": "0.1.0",
+  "dependencies": {
+    "@ckb-ccc/core": "^1.25.0",
+    "js-yaml": "^5.5.1",
+    "rovlo-contract": "file:../contract",
+    "web-push": "^3.6.7"
+  }
+}

@@ -1,0 +1,43 @@
+/* Push notifications card and sheets, matched to the approved
+   design. Scoped under .s1 like the rest of Settings; colours are
+   the design's own banner tones on the s1 palette. */
+.s1 .s1-push-head{display:flex;align-items:center;gap:8px}
+.s1 .s1-push-banner{display:flex;gap:14px;border-radius:18px;padding:18px;margin-top:16px}
+.s1 .s1-push-banner .s1-push-ico{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center}
+.s1 .s1-push-banner b{font-size:15.5px;display:block}
+.s1 .s1-push-banner p{font-size:14px;line-height:1.55;margin-top:3px}
+.s1 .s1-push-banner .s1-btn{margin-top:14px}
+.s1 .s1-push-off{background:#fdf3dd;color:#7a3b06}
+.s1 .s1-push-off .s1-push-ico{background:#f5a623;color:#101014}
+.s1 .s1-push-on{background:var(--s1-greenbg);color:#065f46}
+.s1 .s1-push-on .s1-push-ico{background:var(--s1-lime);color:var(--s1-ink)}
+.s1 .s1-push-blocked{background:#fdecea;color:#7a271a}
+.s1 .s1-push-blocked .s1-push-ico{background:#fff;color:var(--s1-red)}
+.s1 .s1-push-actions{display:grid;gap:10px;margin-top:18px}
+.s1 .s1-push-actions .s1-btn{width:100%}
+.s1 .s1-push-status{font-weight:700;font-size:14.5px;line-height:1.55;margin-top:14px}
+.s1 .s1-push-status.s1-push-err{color:var(--s1-red)}
+
+/* permission explanation and example lock screen */
+.s1 .s1-push-sheet .s1-xbtn{border:1.5px solid var(--s1-ink);background:transparent}
+.s1 .s1-push-lock{background:#101014;border-radius:28px;padding:22px 16px 16px;margin:20px 0;color:#fff}
+.s1 .s1-push-lock-day{text-align:center;font-size:13px;font-weight:700;color:#d4d4da}
+.s1 .s1-push-lock-time{text-align:center;font-size:44px;font-weight:900;letter-spacing:-.03em;line-height:1.15;margin-bottom:16px}
+.s1 .s1-push-notif{background:#f4f4f6;color:var(--s1-ink);border-radius:18px;padding:14px;display:flex;gap:12px}
+.s1 .s1-push-notif + .s1-push-notif{margin-top:10px}
+.s1 .s1-push-notif img{flex:none;width:40px;height:40px;border-radius:11px}
+.s1 .s1-push-notif-main{flex:1;min-width:0}
+.s1 .s1-push-notif-top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.s1 .s1-push-notif-top b{font-size:14.5px}
+.s1 .s1-push-notif-top span{color:var(--s1-muted);font-size:12px;font-weight:600;flex:none}
+.s1 .s1-push-notif p{font-size:13.5px;line-height:1.5;color:var(--s1-ink2);margin-top:2px}
+.s1 .s1-push-notif .s1-push-tap{color:var(--s1-purple);font-weight:800;font-size:13.5px;margin-top:5px}
+.s1 .s1-push-points{margin:0;padding-left:20px;display:grid;gap:12px;font-size:15px;line-height:1.55;color:var(--s1-ink2)}
+.s1 .s1-push-points b{color:var(--s1-ink)}
+.s1 .s1-push-example{display:inline-flex;margin-top:16px;padding:5px 12px;border-radius:999px;
+  background:#f1eaff;color:var(--s1-violet);font-size:12.5px;font-weight:800}
+
+/* iPhone and blocked-browser steps */
+.s1 .s1-push-steps{margin:0;padding-left:22px;display:grid;gap:14px;font-size:15px;line-height:1.55;color:var(--s1-ink2)}
+.s1 .s1-push-steps b{color:var(--s1-ink)}
+.s1 .s1-push-sheet .s1-push-banner{margin-top:20px}

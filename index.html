@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Your supplier stocks your shelf on credit. A customer pays your till code, and the payment splits: the supplier share settles against the advance, your margin stays yours." />
+    <meta name="theme-color" content="#101014" />
+    <meta name="application-name" content="rovlo" />
+    <meta name="apple-mobile-web-app-title" content="rovlo" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="rovlo" />
+    <meta property="og:title" content="Rovlo — Stock today. Settle every sale." />
+    <meta property="og:description" content="Your supplier stocks your shelf on credit. A customer pays your till code, and the payment splits: the supplier share settles against the advance, your margin stays yours." />
+    <meta property="og:image" content="/icon-512.png" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Rovlo — Stock today. Settle every sale." />
+    <meta name="twitter:description" content="Your supplier stocks your shelf on credit. A customer pays your till code, and the payment splits: the supplier share settles against the advance, your margin stays yours." />
+    <meta name="twitter:image" content="/icon-512.png" />
+    <title>Rovlo — Stock today. Settle every sale.</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <div id="boot-fallback" hidden style="font-family:system-ui,sans-serif;padding:32px 20px;color:#101014">
+      <h1 style="font-size:28px;margin:0 0 12px">Rovlo</h1>
+      <p style="font-size:17px;line-height:1.5;margin:0 0 20px">This page did not finish loading. Reload it to get the current page.</p>
+      <button type="button" onclick="window.location.reload()" style="font-size:17px;font-weight:700;padding:12px 20px;border:0;border-radius:10px;background:#101014;color:#fff">Reload Rovlo</button>
+    </div>
+    <script>
+      (function () {
+        var root = document.getElementById('root')
+        var fallback = document.getElementById('boot-fallback')
+        var shown = false
+        function loaded() { return root && root.childElementCount > 0 }
+        function show() {
+          if (loaded() || shown) return
+          shown = true
+          fallback.hidden = false
+        }
+        function recover() {
+          if (loaded()) return
+          try {
+            var key = 'rovlo-boot-reload-at'
+            var last = Number(window.sessionStorage.getItem(key) || 0)
+            if (Date.now() - last > 60000) {
+              window.sessionStorage.setItem(key, String(Date.now()))
+              window.location.reload()
+              return
+            }
+          } catch (error) {}
+          show()
+        }
+        window.addEventListener('error', function (event) {
+          var target = event.target
+          var url = target && (target.src || target.href)
+          if (typeof url === 'string' && url.indexOf('/assets/') !== -1) recover()
+        }, true)
+        window.setTimeout(show, 12000)
+        if (root && window.MutationObserver) {
+          new MutationObserver(function () {
+            if (loaded()) fallback.hidden = true
+          }).observe(root, { childList: true })
+        }
+      })()
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

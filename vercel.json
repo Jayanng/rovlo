@@ -1,0 +1,46 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "routes": [
+    {
+      "src": "/(.*)",
+      "headers": {
+        "X-Frame-Options": "SAMEORIGIN",
+        "X-Content-Type-Options": "nosniff",
+        "Referrer-Policy": "strict-origin-when-cross-origin",
+        "Permissions-Policy": "camera=(self), microphone=(), geolocation=()"
+      },
+      "continue": true
+    },
+    {
+      "src": "/(index\\.html|sw\\.js)?",
+      "headers": {
+        "Cache-Control": "no-cache, no-store, must-revalidate"
+      },
+      "continue": true
+    },
+    {
+      "src": "/assets/(.*)",
+      "headers": {
+        "Cache-Control": "public, max-age=31536000, immutable"
+      },
+      "continue": true
+    },
+    {
+      "src": "/backend/(.*)",
+      "dest": "${ROVLO_ORIGIN}/$1",
+      "env": [
+        "ROVLO_ORIGIN"
+      ]
+    },
+    {
+      "handle": "filesystem"
+    },
+    {
+      "src": "/assets/(.*)",
+      "dest": "${ROVLO_ORIGIN}/app-assets/$1",
+      "env": [
+        "ROVLO_ORIGIN"
+      ]
+    }
+  ]
+}

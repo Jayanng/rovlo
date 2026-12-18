@@ -1,0 +1,177 @@
+/* Customer pay page. One sale, one amount, the customer's own
+   business only. Mobile is a single column with the action by
+   the thumb, tablet is two columns, desktop is a wide side by
+   side layout. Nothing is a stretched phone. */
+.cpay {
+  --cp-ink: #101014;
+  --cp-canvas: #ececf0;
+  --cp-lime: #c6f24e;
+  --cp-purple: #7c3aed;
+  --cp-muted: #5c5c66;
+  --cp-line: #dcdce4;
+  --cp-greenbg: #eef7d8;
+  --cp-amberbg: #fdf3dd;
+  --cp-red: #c62f3b;
+  --cp-redbg: #fdecec;
+  min-height: 100vh;
+  background: var(--cp-canvas);
+  color: var(--cp-ink);
+  font-family: "Avenir Next", Archivo, system-ui, -apple-system, "Segoe UI", sans-serif;
+  padding: 20px 16px 40px;
+  box-sizing: border-box;
+}
+.cpay *, .cpay *::before, .cpay *::after { box-sizing: border-box; }
+.cpay button { font: inherit; cursor: pointer; min-height: 48px; }
+.cpay button:focus-visible, .cpay a:focus-visible, .cpay input:focus-visible {
+  outline: 3px solid var(--cp-purple);
+  outline-offset: 2px;
+}
+.cpay button:disabled { cursor: not-allowed; opacity: 0.55; }
+.cpay-head {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; flex-wrap: wrap; max-width: 1180px; margin: 0 auto 18px;
+}
+.cpay-wallet-chip {
+  border: 1.5px solid var(--cp-line); background: #fff; border-radius: 999px;
+  padding: 8px 8px 8px 14px; font-weight: 650; font-size: 13.5px;
+  display: inline-flex; gap: 8px; align-items: center; color: var(--cp-ink);
+}
+.cpay-wallet-chip .wdot { width: 9px; height: 9px; border-radius: 50%; background: #58a20c; flex: none; }
+.cpay-wallet-chip .disconnect {
+  border: 0; background: var(--cp-canvas); border-radius: 999px;
+  padding: 6px 12px; font-weight: 700; font-size: 13px; min-height: 36px;
+}
+.cpay-grid { display: grid; grid-template-columns: 1fr; gap: 16px; max-width: 1180px; margin: 0 auto; }
+.cpay-grid.single { max-width: 640px; }
+.cpay-card {
+  background: #fff; border: 1px solid var(--cp-line); border-radius: 26px; padding: 24px;
+  min-width: 0;
+}
+.cpay-card p.cpay-shop { font-size: 21px; font-weight: 750; line-height: 1.25; overflow-wrap: anywhere; margin: 0; }
+.cpay-card p.cpay-till { color: var(--cp-muted); margin: 3px 0 0; font-size: 15px; overflow-wrap: anywhere; }
+.cpay-card p.cpay-amount {
+  font-size: clamp(40px, 13vw, 56px); font-weight: 800; letter-spacing: -0.03em;
+  line-height: 1.05; margin: 18px 0 2px; overflow-wrap: anywhere;
+}
+.cpay-amount small { font-size: 0.45em; font-weight: 700; color: var(--cp-muted); }
+.cpay-card p.cpay-amount-sub { color: var(--cp-muted); font-size: 14.5px; margin: 0; }
+.cpay-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.cpay-chip {
+  display: inline-flex; align-items: center; gap: 7px; border-radius: 999px;
+  padding: 7px 13px; font-size: 13.5px; font-weight: 650;
+  background: var(--cp-canvas); border: 1px solid var(--cp-line);
+}
+.cpay-chip.amber { background: var(--cp-amberbg); border-color: #ecd28a; }
+.cpay-chip.green { background: var(--cp-greenbg); border-color: #c4dd8e; }
+.cpay-chip.red { background: var(--cp-redbg); border-color: #f2b8be; color: var(--cp-red); }
+.cpay-chip.purple { background: #efe7fd; border-color: #d5c2fa; color: var(--cp-purple); }
+.cpay-steps { display: flex; gap: 6px; margin: 0 0 18px; flex-wrap: wrap; }
+.cpay-step {
+  flex: 1; min-width: 64px; text-align: center; font-size: 12.5px; font-weight: 650;
+  color: var(--cp-muted); padding-top: 8px; border-top: 4px solid var(--cp-line); border-radius: 2px;
+}
+.cpay-step.on { color: var(--cp-ink); border-top-color: var(--cp-purple); }
+.cpay-step.done { color: #4c6b12; border-top-color: #9dbb4a; }
+.cpay-card h2 { margin: 0 0 10px; font-size: 23px; letter-spacing: -0.01em; line-height: 1.2; }
+.cpay-card p { line-height: 1.6; color: var(--cp-muted); margin: 0 0 14px; font-size: 15.5px; }
+.cpay-card p strong { color: var(--cp-ink); }
+.cpay-rows { border-top: 1px solid var(--cp-line); margin: 16px 0; }
+.cpay-row {
+  display: flex; justify-content: space-between; gap: 16px;
+  padding: 12px 2px; border-bottom: 1px solid var(--cp-line); font-size: 15px;
+}
+.cpay-row span:first-child { color: var(--cp-muted); }
+.cpay-row b { text-align: right; overflow-wrap: anywhere; }
+.cpay-row.total { font-size: 17px; }
+.cpay-btn {
+  display: block; width: 100%; border: 0; border-radius: 999px; padding: 16px 22px;
+  font-weight: 750; font-size: 17px; background: var(--cp-lime); color: var(--cp-ink);
+  margin-top: 14px; min-height: 56px; text-align: center; text-decoration: none;
+}
+.cpay-btn.purple { background: var(--cp-purple); color: #fff; }
+.cpay-btn.ghost { background: #fff; border: 1.5px solid var(--cp-ink); color: var(--cp-ink); }
+.cpay-btn.soft { background: var(--cp-canvas); color: var(--cp-ink); }
+.cpay-linkbtn {
+  min-height: 48px; background: none; border: 0; color: var(--cp-purple);
+  font-weight: 700; padding: 10px 6px; font-size: 15px;
+  text-decoration: underline; text-underline-offset: 3px;
+}
+.cpay-center { text-align: center; }
+.cpay-big-icon {
+  width: 84px; height: 84px; border-radius: 50%; display: grid; place-items: center;
+  margin: 8px auto 18px; font-size: 40px; font-weight: 800;
+}
+.cpay-big-icon.ok { background: var(--cp-greenbg); color: #4c6b12; }
+.cpay-big-icon.wait { background: var(--cp-amberbg); color: #8a6408; }
+.cpay-big-icon.bad { background: var(--cp-redbg); color: var(--cp-red); }
+.cpay-spinner {
+  width: 54px; height: 54px; border-radius: 50%; border: 6px solid var(--cp-line);
+  border-top-color: var(--cp-purple); margin: 10px auto 18px;
+  animation: cpay-spin 1s linear infinite;
+}
+@keyframes cpay-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .cpay-spinner { animation: none; } }
+.cpay-banner { border-radius: 16px; padding: 14px 16px; line-height: 1.55; font-size: 14.5px; margin: 0 0 16px; }
+.cpay-banner.amber { background: var(--cp-amberbg); }
+.cpay-banner.red { background: var(--cp-redbg); color: #7c1d26; }
+.cpay-banner.green { background: var(--cp-greenbg); }
+.cpay-banner.purple { background: #efe7fd; }
+.cpay-banner b { color: var(--cp-ink); }
+.cpay-list { margin: 0 0 6px; padding-left: 22px; line-height: 1.7; color: var(--cp-muted); font-size: 15.5px; }
+.cpay-list b { color: var(--cp-ink); }
+.cpay-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; word-break: break-all; font-size: 13px; }
+.cpay-help-q { border-top: 1px solid var(--cp-line); padding: 16px 0; }
+.cpay-help-q h3 { margin: 0 0 6px; font-size: 17px; }
+.cpay-help-q p { margin: 0; }
+.cpay-overlay {
+  position: fixed; inset: 0; background: rgba(16, 16, 20, 0.55); z-index: 60;
+  display: flex; align-items: flex-end; justify-content: center;
+}
+.cpay-sheet {
+  background: #fff; width: 100%; max-height: 92vh; overflow: auto;
+  border-radius: 28px 28px 0 0; padding: 26px 24px 30px; color: var(--cp-ink);
+}
+.cpay-sheet h2 { margin: 0 34px 10px 0; font-size: 23px; line-height: 1.2; }
+.cpay-sheet p { color: var(--cp-muted); line-height: 1.6; margin: 0 0 14px; font-size: 15.5px; }
+.cpay-sheet .x {
+  float: right; border: 0; background: var(--cp-canvas); width: 48px; height: 48px;
+  border-radius: 50%; font-size: 19px; font-weight: 700; color: var(--cp-ink);
+}
+.cpay-wallet-opt {
+  display: flex; width: 100%; gap: 14px; align-items: center; text-align: left;
+  background: #fff; border: 1.5px solid var(--cp-line); border-radius: 18px;
+  padding: 16px; margin-bottom: 10px; color: var(--cp-ink);
+}
+.cpay-wallet-opt:hover { border-color: var(--cp-purple); }
+.cpay-wallet-opt .wic {
+  width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center;
+  font-weight: 800; font-size: 19px; flex: none; background: var(--cp-ink); color: var(--cp-lime);
+}
+.cpay-wallet-opt .wic.rabby { background: #efe7fd; color: var(--cp-purple); }
+.cpay-wallet-opt b { display: block; font-size: 17px; }
+.cpay-wallet-opt span { color: var(--cp-muted); font-size: 14px; line-height: 1.45; display: block; margin-top: 2px; }
+.cpay-rec {
+  font-size: 12px; font-weight: 800; color: #4c6b12; background: var(--cp-greenbg);
+  border-radius: 999px; padding: 3px 9px; margin-left: 8px; vertical-align: 2px;
+}
+.cpay-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Tablet: two columns, its own intermediate layout. */
+@media (min-width: 700px) {
+  .cpay { padding: 30px 34px 44px; }
+  .cpay-grid { grid-template-columns: 1fr 1.15fr; align-items: start; }
+  .cpay-grid.single { grid-template-columns: minmax(0, 640px); justify-content: center; }
+  .cpay-card p.cpay-amount { font-size: 50px; }
+  .cpay-overlay { align-items: center; padding: 28px; }
+  .cpay-sheet { max-width: 560px; border-radius: 28px; }
+}
+
+/* Desktop: true side by side, wide card, no phone stretched. */
+@media (min-width: 1080px) {
+  .cpay { padding: 40px 56px 56px; }
+  .cpay-grid { grid-template-columns: 460px minmax(0, 1fr); gap: 26px; }
+  .cpay-grid.single { grid-template-columns: minmax(0, 720px); }
+  .cpay-card p.cpay-amount { font-size: 64px; }
+  .cpay-card { padding: 30px; }
+  .cpay-sheet { max-width: 620px; }
+}

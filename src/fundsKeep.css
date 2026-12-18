@@ -1,0 +1,28 @@
+/* Funds to always keep: the live example under the field, the
+   reason line on previews and receipts, and the changed row on
+   a terms proposal. Same design language as the rest of the
+   app: white cards, lime for good, amber for a warning, blue
+   for a protected sale, red for a figure that cannot be read.
+   Every box wraps inside its card at phone, tablet, and
+   desktop widths, with no sideways overflow. */
+.fk-example{border-radius:18px;padding:18px;margin-top:12px;line-height:1.55;font-size:15px;overflow-wrap:anywhere}
+.fk-example.fk-good{background:#eef7d6}
+.fk-example.fk-warn{background:#fffaeb}
+.fk-example.fk-bad{background:#fdecec}
+.fk-example .fk-ex-title{font-weight:900;font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px}
+.fk-example b{font-variant-numeric:tabular-nums}
+.fk-reason{border-radius:14px;padding:13px 15px;line-height:1.55;font-size:14.5px;margin-top:14px;text-align:left;overflow-wrap:anywhere}
+.fk-reason.fk-protected{background:#e7f0fa;color:#173f6e}
+.fk-reason.fk-good{background:#ecfdf3;color:#14532d}
+.fk-reason.fk-warn{background:#fffaeb;color:#7a4a00}
+.fk-reason.fk-bad{background:#fdecec;color:#7a1a15}
+.fk-tag-protected{background:#e7f0fa;color:#173f6e}
+.fk-tag-dead{background:#fdecec;color:#c62f3b}
+.hm .hm-kv.fk-changed,.fk-changed{background:#fbfbe9;border-radius:10px;padding-left:10px;padding-right:10px}
+.fk-split-legend{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:13.5px;font-weight:700}
+.fk-split-legend b{display:block;font-size:17px;font-variant-numeric:tabular-nums}
+.fk-split-legend .fk-r{text-align:right;margin-left:auto}
+@media (max-width:640px){
+  .fk-example{padding:16px}
+  .fk-split-legend .fk-r{text-align:left;margin-left:0}
+}

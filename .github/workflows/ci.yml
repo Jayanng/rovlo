@@ -1,0 +1,126 @@
+# Hard checks on every push: frontend build, backend build and
+# offline suites, contract build and tests. Dependency audit and the
+# suites that need the live Fiber mesh are report-only, so a known
+# finding never trains anyone to ignore CI.
+name: CI
+
+on:
+  push:
+    branches: [product, main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  frontend:
+    name: Frontend build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          # fiber-lsp-sdk declares Node 24 or newer.
+          node-version: 24
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - run: npm ci
+      - name: Build (typecheck + vite)
+        run: npm run build
+      - name: Frontend checks
+        run: npm test
+      - name: Dependency audit (report only)
+        continue-on-error: true
+        run: npm audit
+
+  backend:
+    name: Backend build and offline suites
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          # Backend suites execute fiber-lsp-sdk (Node 24 or newer)
+          # and node:sqlite.
+          node-version: 24
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+      - run: npm ci
+      # Backend types come from the shared contract package, whose
+      # built output is not in git, so build it before the backend.
+      - name: Build shared contract
+        run: npm ci --prefix ../contract && npm run build --prefix ../contract
+      - name: Build
+        run: npm run build
+      # Suites that run without the live Fiber mesh. The remaining
+      # suites in the test script start the backend against the
+      # configured mesh (health, ledger, settlement, api, lsp,
+      # app-held) and run report-only below. Files run one at
+      # a time: several suites bind the same fixed local port,
+      # so parallel files refuse each other's calls.
+      - name: Offline suites
+        run: >-
+          node --test --test-concurrency=1
+          test/cors.test.mjs
+          test/otp.test.mjs
+          test/wallet.test.mjs
+          test/waitlist.test.mjs
+          test/fiber-router.test.mjs
+          test/receipt-route.test.mjs
+          test/liquidity.test.mjs
+          test/large-settlement.test.mjs
+          test/keysend.test.mjs
+          test/hold.test.mjs
+          test/proof.test.mjs
+          test/push.test.mjs
+          test/security.test.mjs
+          test/registration.test.mjs
+          test/trust.test.mjs
+          test/trial.test.mjs
+          test/customer-pay-link.test.mjs
+          test/invite.test.mjs
+          test/funds-keep.test.mjs
+      - name: Live mesh suites (report only)
+        continue-on-error: true
+        run: >-
+          node test/health.test.mjs;
+          node --test test/ledger.test.mjs;
+          node --test test/settlement.test.mjs;
+          node --test test/api.test.mjs;
+          node --test test/lsp.test.mjs;
+          node --test test/app-held.test.mjs
+      - name: Dependency audit (report only)
+        continue-on-error: true
+        run: npm audit
+
+  contract:
+    name: Contract tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: contract
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: contract/package-lock.json
+      - run: npm ci
+      # Tests import from dist/, so build before testing. Checks
+      # that need a live backend skip themselves when none answers.
+      - name: Build and test
+        run: npm run build && npm test
+      - name: Dependency audit (report only)
+        continue-on-error: true
+        run: npm audit

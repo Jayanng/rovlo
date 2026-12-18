@@ -1,0 +1,23 @@
+.cs-balance{background:#fff;border-radius:24px;padding:20px;margin:16px 0;box-shadow:0 10px 30px rgba(16,16,20,.05)}
+.cs-balance-head{display:flex;justify-content:space-between;align-items:center;gap:14px}
+.cs-balance-head h3{margin:0}
+.cs-seg{display:flex;background:#eeeeF2;border-radius:999px;padding:4px}
+.cs-seg button{border:0;background:transparent;border-radius:999px;padding:8px 16px;font-weight:900;cursor:pointer;color:#62626e}
+.cs-seg button.on{background:#101014;color:#c6f24e}
+.cs-balance-figure{font-size:38px;font-weight:950;letter-spacing:-.04em;margin:18px 0 6px;line-height:1.08;overflow-wrap:anywhere}
+.cs-balance-figure small{font-size:15px;color:#62626e;margin-left:6px}
+.cs-pay p,.cs-balance p{color:#62626e;line-height:1.5;margin:0}
+.cs-kv{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-top:1px solid #eee}
+.cs-debt{margin-top:12px!important}
+.cs-pay{background:#fff;border-radius:24px;padding:20px;margin:18px 0;box-shadow:0 10px 30px rgba(16,16,20,.05)}
+.cs-pay h3{margin:0 0 6px}
+.cs-pay-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:16px}
+.cs-pay-option{display:block;width:100%;box-sizing:border-box;text-align:left;border:1.5px solid #e2e2e8;background:#f7f7f9;border-radius:18px;padding:16px;color:#101014}
+.cs-pay-option.selected{border-color:#7c3aed;background:#f3efff}
+.cs-pay-option:disabled{opacity:.72;cursor:not-allowed}
+.cs-pay-option span,.cs-pay-option b,.cs-pay-option small{display:block}
+.cs-pay-option b{font-size:22px;margin:8px 0}
+.cs-pay-option small{color:#62626e;line-height:1.45}
+.cs-pay-more{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:16px;color:#62626e;font-weight:700}
+.cs-balance,.cs-pay{box-sizing:border-box;max-width:100%}
+@media(max-width:640px){.cs-balance-figure{font-size:32px}}

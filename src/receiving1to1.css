@@ -1,0 +1,73 @@
+/* Receiving, the receiving page and its wallet card: white cards on the grey canvas, black
+   balance hero with purple dots, pill segment tabs, row cards.
+   Scoped under .recv1 so no other screen moves.  */
+.recv1{font-family:Archivo,system-ui,sans-serif;color:var(--ink)}
+.recv1 h1{font-size:28px;font-weight:900;letter-spacing:-.03em}
+.recv1 .vhead{margin-bottom:22px}
+.recv1 .vhead p{color:var(--muted);font-size:15px;line-height:1.55;max-width:560px}
+.recv1 .card{background:#fff;border:0;border-radius:22px;padding:24px;box-shadow:0 6px 20px rgba(16,16,20,.08);margin-bottom:18px}
+.recv1 .card h3{font-size:17px;font-weight:800;letter-spacing:-.03em;margin:0}
+.recv1 .recv-sec{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:28px 0 14px}
+.recv1 .recv-sec h2{font-size:20px;font-weight:900;letter-spacing:-.03em;margin:0}
+.recv1 .recv-muted{color:var(--muted);font-size:14px;line-height:1.6}
+.recv1 .recv-note{color:var(--muted);font-size:13.5px;line-height:1.6;margin-top:12px}
+.recv1 [role="alert"]{background:var(--redbg);color:var(--red);border-radius:12px;padding:12px 14px;font-size:14px;font-weight:600;line-height:1.5}
+.recv1 [role="status"]{font-size:14.5px;line-height:1.55}
+/* wallet card head + tag */
+.recv1 .recv-wallet-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.recv1 .recv-wallet-head p{color:var(--muted);font-size:14px;line-height:1.6;margin-top:8px;max-width:560px}
+.recv1 .recv-wallet-head p b{color:var(--ink)}
+.recv1 .tag{display:inline-flex;padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:700;letter-spacing:.02em;flex:none}
+.recv1 .tag.settled{background:var(--greenbg);color:var(--green)}
+.recv1 .tag.waiting{background:var(--amberbg);color:var(--amber)}
+/* key-value rows */
+.recv1 .recv-kv{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid #efeff2;font-size:14.5px}
+.recv1 .recv-kv:last-child{border-bottom:0}
+.recv1 .recv-kv>span{color:var(--muted);font-weight:600}
+.recv1 .recv-kv>b{text-align:right;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.recv1 .recv-kv .mono{font-family:"JetBrains Mono",monospace;font-size:13px}
+/* buttons */
+.recv1 .recv-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:13px 24px;font-weight:700;font-size:15px;background:var(--ink);color:#fff;text-decoration:none;min-height:48px;cursor:pointer;transition:transform .15s,background .15s}
+.recv1 .recv-btn:hover{transform:translateY(-1px)}
+.recv1 .recv-btn.lime{background:var(--lime);color:var(--ink)}
+.recv1 .recv-btn.lime:hover{background:var(--lime-d)}
+.recv1 .recv-btn.soft{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.recv1 .recv-btn.small{padding:9px 16px;min-height:40px;font-size:14px}
+.recv1 .recv-btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.recv1 .recv-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}
+/* segment tabs */
+.recv1 .recv-seg{display:flex;background:var(--canvas);border-radius:999px;padding:4px;gap:2px;max-width:420px;margin-bottom:20px}
+.recv1 .recv-seg button{flex:1;border:0;background:transparent;border-radius:999px;padding:9px 14px;font-weight:700;font-size:13px;color:var(--muted);min-height:40px;cursor:pointer;font-family:inherit}
+.recv1 .recv-seg button.on{background:var(--ink);color:#fff}
+/* balance hero */
+.recv1 .recv-hero{background:var(--ink);color:#fff;border-radius:28px;padding:28px;position:relative;overflow:hidden;margin-bottom:18px}
+.recv1 .recv-hero::after{content:"";position:absolute;right:-30px;bottom:-60px;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle,var(--purple2) 2.6px,transparent 3px) 0 0/15px 15px;opacity:.45}
+.recv1 .recv-hero .lab{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#b9b9c4;font-weight:700}
+.recv1 .recv-hero .big{font-size:46px;font-weight:900;letter-spacing:-.03em;margin:8px 0 4px;line-height:1.05;font-variant-numeric:tabular-nums}
+.recv1 .recv-hero .big small{font-size:17px;color:var(--lime)}
+.recv1 .recv-hero .sub{color:#b9b9c4;font-size:14px;line-height:1.5;max-width:420px;position:relative;z-index:1;margin:0}
+/* incoming rows */
+.recv1 .recv-list{display:grid;gap:12px}
+.recv1 .recv-row{background:#fff;border-radius:20px;padding:18px;box-shadow:0 6px 20px rgba(16,16,20,.08);display:flex;gap:14px;align-items:center;text-align:left;border:0;width:100%;min-width:0}
+.recv1 .recv-row .grow{flex:1;min-width:0}
+.recv1 .recv-row .title{font-weight:800;font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.recv1 .recv-row .meta{color:var(--muted);font-size:13px;margin-top:3px;line-height:1.45;display:block;overflow-wrap:anywhere}
+.recv1 .recv-avatar{flex:none;width:48px;height:48px;border-radius:16px;display:grid;place-items:center;font-weight:900;background:#f1eaff;color:var(--violet)}
+/* empty state */
+.recv1 .recv-empty{background:#fff;border-radius:22px;padding:44px 26px;text-align:center;box-shadow:0 6px 20px rgba(16,16,20,.08)}
+.recv1 .recv-empty .art{width:110px;height:110px;margin:0 auto 20px;border-radius:50%;background:radial-gradient(circle,var(--purple2) 2.4px,transparent 2.8px) 0 0/14px 14px;display:grid;place-items:center}
+.recv1 .recv-empty .art span{width:58px;height:58px;background:var(--ink);border-radius:50%;display:grid;place-items:center;color:var(--lime)}
+.recv1 .recv-empty h3{font-size:20px;font-weight:900;margin:0 0 8px;letter-spacing:-.03em}
+.recv1 .recv-empty p{color:var(--muted);line-height:1.55;max-width:380px;margin:0 auto 22px;font-size:15px}
+/* position card */
+.recv1 .recv-position{max-width:640px}
+/* channel list rows keep the row-card shape */
+.recv1 .recv-channels{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.recv1 .recv-channels li{background:#fff;border-radius:20px;padding:18px;box-shadow:0 6px 20px rgba(16,16,20,.08);font-size:14.5px;line-height:1.55;overflow-wrap:anywhere}
+.recv1 .figure-value{font-size:32px;font-weight:900;letter-spacing:-.03em;margin:8px 0;font-variant-numeric:tabular-nums}
+.recv1 .qr-box{background:#fff;border-radius:24px;padding:24px;text-align:center;border:2px dashed var(--line)}
+@media(max-width:380px){
+  .recv1 .recv-hero .big{font-size:38px}
+  .recv1 .recv-row{padding:15px;gap:11px}
+  .recv1 .card{padding:20px}
+}

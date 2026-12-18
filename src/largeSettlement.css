@@ -1,0 +1,37 @@
+/* Large settlement, matched to the approved design. Scoped
+   under .ls inside .hm so no other screen shifts. */
+.hm.ls{display:grid;gap:18px}
+.hm .ls-hero{background:var(--hm-ink);color:#fff;border-radius:28px;padding:26px;position:relative;overflow:hidden}
+.hm .ls-hero::after{content:"";position:absolute;right:-34px;top:-54px;width:170px;height:170px;border-radius:50%;
+  background:radial-gradient(circle,var(--hm-purple2) 2.6px,transparent 3px) 0 0/15px 15px;opacity:.45;pointer-events:none}
+.hm .ls-hero h2{font-size:clamp(24px,6vw,36px);font-weight:900;line-height:1.08;max-width:640px;position:relative;z-index:1;margin-top:14px}
+.hm .ls-hero p{color:#cfcfd8;line-height:1.6;margin-top:12px;max-width:660px;position:relative;z-index:1;font-size:15px}
+.hm .ls-hero .hm-tag{position:relative;z-index:1}
+.hm .ls-card{margin-top:0}
+.hm .ls-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.hm .ls-head h3{font-size:20px}
+.hm .ls-muted{color:var(--hm-muted);font-size:14px;line-height:1.6;margin-top:6px;max-width:620px}
+.hm .ls-part{display:flex;gap:13px;align-items:center;background:#e8e8eb;border-radius:16px;padding:15px 16px;margin-top:10px;flex-wrap:wrap}
+.hm .ls-part .ls-grow{flex:1;min-width:150px}
+.hm .ls-part b{font-size:15px}
+.hm .ls-part p{color:var(--hm-muted);font-size:13px;line-height:1.5;margin-top:2px}
+.hm .ls-part .ls-amt{font-weight:900;font-size:17px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.hm .ls-tag-error{background:var(--hm-redbg);color:var(--hm-red)}
+.hm .ls-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.hm .ls-actions .hm-btn{flex:1 1 200px}
+.hm .ls-banner{display:flex;gap:11px;align-items:flex-start;border-radius:16px;padding:14px 16px;font-size:14px;line-height:1.55;margin-top:16px}
+.hm .ls-banner .ls-cdot{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;margin-top:1px;font-weight:900}
+.hm .ls-banner.ls-ok{background:var(--hm-greenbg);color:#054f31}
+.hm .ls-banner.ls-ok .ls-cdot{background:var(--hm-lime);color:var(--hm-ink)}
+.hm .ls-banner.ls-wait{background:var(--hm-amberbg);color:#7a2e0e}
+.hm .ls-banner.ls-wait .ls-cdot{background:#fff;color:var(--hm-amber)}
+.hm .ls-status{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid var(--hm-line);border-radius:16px;padding:14px 16px;font-size:14px;line-height:1.55;margin-top:16px}
+.hm .ls-spin{flex:none;width:18px;height:18px;border-radius:50%;margin-top:2px;
+  border:3px solid var(--hm-canvas2);border-top-color:var(--hm-purple);animation:ls-spin 0.9s linear infinite}
+@keyframes ls-spin{to{transform:rotate(360deg)}}
+.hm .ls-note{background:#f1eaff;color:var(--hm-violet);border-radius:14px;padding:13px 15px;font-size:13.5px;font-weight:600;line-height:1.55;margin-top:16px}
+.hm .ls-hash{background:var(--hm-ink);color:#fff;border-radius:16px;padding:14px 16px;margin-top:16px}
+.hm .ls-hlab{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#b9b9c4;font-weight:700}
+.hm .ls-hval{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13.5px;margin-top:6px;word-break:break-all;line-height:1.55}
+.hm .ls-hash-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.hm .ls-notes{margin:14px 0 0;padding-left:20px;display:grid;gap:10px;font-size:14.5px;line-height:1.55}
